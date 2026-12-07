@@ -1,0 +1,226 @@
+/* =====================================================================
+   University Bus Reservation - design system
+   Direction: calm operator dashboard. Off-white canvas, white cards with a
+   1px border and ONE soft shadow level, navy ink, one blue accent.
+   Radius scale: 8 (controls) and 12 (cards, tables, dialogs).
+   Spacing scale: 4 8 12 16 24 32.
+   Type scale: 12 caption / 13 body / 15 card title / 22 page title (+ numbers).
+   Semantic colours (success, warning, danger) appear only on status.
+   ===================================================================== */
+
+.root {
+    /* neutral ramp */
+    -ink: #0B1B3A;
+    -muted: #55607A;
+    -subtle: #8A93A8;
+    -bg: #F5F6F8;
+    -surface: #FFFFFF;
+    -border: #E3E7EE;
+    -border-strong: #CBD2DF;
+    -neutral-soft: #EEF1F6;
+    -taken: #DCE1EA;
+
+    /* the one accent */
+    -primary: #1D4ED8;
+    -primary-hover: #1E40AF;
+    -primary-soft: #EAF0FF;
+
+    /* status only */
+    -success: #0E7A4B;
+    -success-soft: #E4F5EC;
+    -warning: #9A5B00;
+    -warning-soft: #FDF1D8;
+    -danger: #B42318;
+    -danger-soft: #FDEBE9;
+
+    -fx-font-size: 13px;
+    -fx-background-color: -bg;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: -primary;
+    -fx-control-inner-background: -surface;
+}
+
+.label { -fx-text-fill: -ink; }
+.icon { -fx-icon-color: -muted; }
+
+/* ---------- typography ---------- */
+.h1 { -fx-font-size: 22px; -fx-font-weight: 700; }
+.h2 { -fx-font-size: 15px; -fx-font-weight: 600; }
+.caption { -fx-font-size: 12px; -fx-text-fill: -muted; }
+.muted { -fx-text-fill: -muted; }
+.strong { -fx-font-weight: 600; }
+.eyebrow { -fx-font-size: 12px; -fx-font-weight: 700; -fx-text-fill: -muted; }
+.kpi-value { -fx-font-size: 26px; -fx-font-weight: 700; }
+.kpi-hero { -fx-font-size: 52px; -fx-font-weight: 700; }
+.link { -fx-text-fill: -primary; -fx-font-weight: 600; -fx-cursor: hand; }
+
+/* ---------- layout ---------- */
+.page { -fx-background-color: transparent; -fx-padding: 32; }
+.sidebar { -fx-background-color: -surface; -fx-border-color: transparent -border transparent transparent; -fx-border-width: 1; }
+.brand-mark { -fx-background-color: -primary; -fx-background-radius: 8; -fx-min-width: 36; -fx-min-height: 36; -fx-pref-width: 36; -fx-pref-height: 36; -fx-alignment: center; }
+.brand-mark .icon { -fx-icon-color: white; }
+.nav-section { -fx-font-size: 12px; -fx-font-weight: 700; -fx-text-fill: -muted; -fx-padding: 16 12 4 12; }
+.nav-item { -fx-background-color: transparent; -fx-background-radius: 8; -fx-background-insets: 0; -fx-alignment: center-left; -fx-padding: 10 12; -fx-text-fill: -muted; -fx-font-weight: 600; -fx-cursor: hand; -fx-max-width: 1000; -fx-graphic-text-gap: 12; }
+.nav-item:hover { -fx-background-color: -neutral-soft; }
+.nav-item:selected { -fx-background-color: -primary-soft; -fx-text-fill: -primary; }
+.nav-item:selected .icon { -fx-icon-color: -primary; }
+.nav-footer { -fx-border-color: -border transparent transparent transparent; -fx-border-width: 1; }
+.avatar { -fx-background-color: -neutral-soft; -fx-background-radius: 16; -fx-min-width: 32; -fx-min-height: 32; -fx-pref-width: 32; -fx-pref-height: 32; -fx-alignment: center; }
+.avatar .label { -fx-font-weight: 700; -fx-font-size: 12px; }
+
+.card { -fx-background-color: -surface; -fx-background-radius: 12; -fx-border-color: -border; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(11, 27, 58, 0.05), 10, 0, 0, 1); }
+.card-flat { -fx-background-color: -surface; -fx-background-radius: 12; -fx-border-color: -border; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 16; }
+.divider { -fx-background-color: -border; -fx-min-height: 1; -fx-pref-height: 1; -fx-max-height: 1; }
+.scroll-pane { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-pane > .corner { -fx-background-color: transparent; }
+
+/* ---------- buttons ---------- */
+.btn { -fx-background-radius: 8; -fx-background-insets: 0; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 8 14; -fx-font-weight: 600; -fx-cursor: hand; -fx-font-size: 13px; }
+.btn-primary { -fx-background-color: -primary; -fx-border-color: -primary; -fx-text-fill: white; }
+.btn-primary:hover { -fx-background-color: -primary-hover; -fx-border-color: -primary-hover; }
+.btn-primary .icon { -fx-icon-color: white; }
+.btn-secondary { -fx-background-color: -surface; -fx-border-color: -border-strong; -fx-text-fill: -ink; }
+.btn-secondary:hover { -fx-background-color: -neutral-soft; }
+.btn-secondary .icon { -fx-icon-color: -ink; }
+.btn-danger { -fx-background-color: -surface; -fx-border-color: #F0B8B2; -fx-text-fill: -danger; }
+.btn-danger:hover { -fx-background-color: -danger-soft; }
+.btn-danger .icon { -fx-icon-color: -danger; }
+.btn-danger-solid { -fx-background-color: -danger; -fx-border-color: -danger; -fx-text-fill: white; }
+.btn-danger-solid .icon { -fx-icon-color: white; }
+.btn-ghost { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -muted; }
+.btn-ghost:hover { -fx-background-color: -neutral-soft; }
+.btn:disabled { -fx-opacity: 0.4; }
+.icon-btn { -fx-background-color: transparent; -fx-background-radius: 8; -fx-background-insets: 0; -fx-padding: 7; -fx-cursor: hand; }
+.icon-btn:hover { -fx-background-color: -neutral-soft; }
+
+/* ---------- inputs ---------- */
+.text-field, .password-field { -fx-background-color: -surface; -fx-background-radius: 8; -fx-background-insets: 0; -fx-border-color: -border-strong; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 9 12; -fx-prompt-text-fill: -subtle; -fx-text-fill: -ink; }
+.text-field:focused, .password-field:focused { -fx-border-color: -primary; }
+.text-field:disabled, .password-field:disabled { -fx-opacity: 0.6; }
+.field-label { -fx-font-size: 12px; -fx-font-weight: 600; -fx-text-fill: -muted; }
+.search-box { -fx-background-color: -surface; -fx-background-radius: 8; -fx-border-color: -border-strong; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 0 0 0 12; -fx-alignment: center-left; }
+.search-box:focus-within { -fx-border-color: -primary; }
+.search-box .text-field { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 9 12 9 4; }
+
+.combo-box-base { -fx-background-color: -surface; -fx-background-radius: 8; -fx-background-insets: 0; -fx-border-color: -border-strong; -fx-border-radius: 8; -fx-border-width: 1; }
+.combo-box-base:focused { -fx-border-color: -primary; }
+.combo-box-base .list-cell { -fx-padding: 8 12; -fx-text-fill: -ink; -fx-background-color: transparent; }
+.combo-box-base .arrow-button { -fx-background-color: transparent; -fx-padding: 0 12 0 0; }
+.combo-box-base .arrow { -fx-background-color: -muted; }
+.combo-box-popup > .list-view { -fx-background-color: -surface; -fx-background-radius: 8; -fx-border-color: -border-strong; -fx-border-radius: 8; -fx-padding: 4; -fx-effect: dropshadow(gaussian, rgba(11, 27, 58, 0.12), 14, 0, 0, 4); }
+.combo-box-popup .list-cell { -fx-padding: 8 12; -fx-background-radius: 6; -fx-text-fill: -ink; }
+.combo-box-popup .list-cell:filled:hover { -fx-background-color: -neutral-soft; -fx-text-fill: -ink; }
+.combo-box-popup .list-cell:filled:selected { -fx-background-color: -primary-soft; -fx-text-fill: -primary; }
+
+/* ---------- badges ---------- */
+.badge { -fx-background-radius: 999; -fx-padding: 3 10 3 8; -fx-font-size: 12px; -fx-font-weight: 600; -fx-graphic-text-gap: 6; }
+.badge-success { -fx-background-color: -success-soft; } .badge-success .label, .badge-success { -fx-text-fill: -success; }
+.badge-warning { -fx-background-color: -warning-soft; } .badge-warning .label, .badge-warning { -fx-text-fill: -warning; }
+.badge-danger { -fx-background-color: -danger-soft; } .badge-danger { -fx-text-fill: -danger; }
+.badge-neutral { -fx-background-color: -neutral-soft; } .badge-neutral { -fx-text-fill: -muted; }
+.badge-primary { -fx-background-color: -primary-soft; } .badge-primary { -fx-text-fill: -primary; }
+.badge-dot { -fx-background-radius: 3; }
+.badge-success .badge-dot { -fx-background-color: -success; }
+.badge-warning .badge-dot { -fx-background-color: -warning; }
+.badge-danger .badge-dot { -fx-background-color: -danger; }
+.badge-neutral .badge-dot { -fx-background-color: -subtle; }
+.badge-primary .badge-dot { -fx-background-color: -primary; }
+
+/* ---------- tables ---------- */
+.table-view { -fx-background-color: -surface; -fx-background-radius: 12; -fx-background-insets: 0; -fx-border-color: -border; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 0; -fx-table-cell-border-color: transparent; -fx-effect: dropshadow(gaussian, rgba(11, 27, 58, 0.05), 10, 0, 0, 1); }
+.table-view .column-header-background { -fx-background-color: #F8F9FB; -fx-background-radius: 12 12 0 0; -fx-border-color: transparent transparent -border transparent; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-size: 44; -fx-border-color: transparent; }
+.table-view .column-header .label { -fx-font-size: 12px; -fx-font-weight: 600; -fx-text-fill: -muted; -fx-alignment: center-left; }
+.table-view .table-row-cell { -fx-background-color: -surface; -fx-border-color: transparent transparent -border transparent; -fx-cell-size: 52; }
+.table-view .table-row-cell:hover { -fx-background-color: #F8FAFD; }
+.table-view .table-row-cell:selected { -fx-background-color: -primary-soft; }
+.table-view .table-cell { -fx-padding: 0 12; -fx-alignment: center-left; -fx-text-fill: -ink; -fx-font-size: 13px; }
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: -ink; }
+.table-view .placeholder .label { -fx-text-fill: -muted; -fx-font-size: 13px; }
+
+/* ---------- scrollbars ---------- */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar:vertical { -fx-pref-width: 12; }
+.scroll-bar:horizontal { -fx-pref-height: 12; }
+.scroll-bar .track { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #CBD2DF; -fx-background-radius: 6; -fx-background-insets: 2; }
+.scroll-bar .thumb:hover { -fx-background-color: -subtle; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-height: 0; -fx-pref-width: 0; -fx-background-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; -fx-shape: " "; }
+
+/* ---------- meters (progress) ---------- */
+.meter-track { -fx-background-color: -neutral-soft; -fx-background-radius: 4; -fx-min-height: 8; -fx-pref-height: 8; -fx-max-height: 8; }
+.meter-fill { -fx-background-radius: 4; -fx-background-color: -primary; }
+.meter-fill-warning { -fx-background-color: #D98A00; }
+.meter-fill-danger { -fx-background-color: -danger; }
+
+/* ---------- departure board (dashboard + login) ---------- */
+.board-row { -fx-padding: 12 0; -fx-border-color: transparent transparent -border transparent; -fx-border-width: 1; }
+.board-time { -fx-font-size: 18px; -fx-font-weight: 700; -fx-min-width: 84; }
+.board-row-last { -fx-padding: 12 0 0 0; }
+
+/* ---------- trip option cards (reservation form) ---------- */
+.trip-option { -fx-background-color: -surface; -fx-background-radius: 12; -fx-border-color: -border-strong; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 12 16; -fx-cursor: hand; -fx-min-width: 150; }
+.trip-option:hover { -fx-border-color: -primary; }
+.trip-option-selected { -fx-background-color: -primary-soft; -fx-border-color: -primary; -fx-border-width: 2; -fx-padding: 11 15; }
+.trip-option-disabled { -fx-opacity: 0.4; -fx-cursor: default; }
+.trip-option-disabled:hover { -fx-border-color: -border-strong; }
+.trip-option-time { -fx-font-size: 18px; -fx-font-weight: 700; }
+
+/* ---------- bus seat map ---------- */
+.bus-shell { -fx-background-color: -surface; -fx-border-color: -border-strong; -fx-border-width: 2; -fx-border-radius: 44 44 14 14; -fx-background-radius: 44 44 14 14; -fx-padding: 20 28 24 28; }
+.bus-front { -fx-border-color: transparent transparent -border transparent; -fx-border-width: 1; -fx-padding: 0 0 12 0; }
+.bus-rear { -fx-background-color: -neutral-soft; -fx-background-radius: 6; -fx-min-height: 6; -fx-pref-height: 6; }
+.seat { -fx-font-size: 13px; -fx-font-weight: 700; -fx-padding: 0; -fx-background-insets: 0; -fx-border-width: 1 1 4 1; -fx-background-radius: 10 10 6 6; -fx-border-radius: 10 10 6 6; }
+.seat-free { -fx-background-color: -surface; -fx-border-color: -border-strong; -fx-text-fill: -ink; -fx-cursor: hand; }
+.seat-free:hover { -fx-background-color: -primary-soft; -fx-border-color: -primary; }
+.seat-taken { -fx-background-color: -taken; -fx-border-color: #BAC2D1; -fx-text-fill: -muted; -fx-cursor: default; }
+.seat-chosen { -fx-background-color: -primary; -fx-border-color: #16379C; -fx-text-fill: white; -fx-cursor: hand; }
+.seat-inspected { -fx-background-color: -taken; -fx-border-color: -primary; -fx-border-width: 2 2 4 2; -fx-text-fill: -ink; -fx-cursor: hand; }
+.legend-swatch { -fx-min-width: 14; -fx-min-height: 14; -fx-pref-width: 14; -fx-pref-height: 14; -fx-background-radius: 4; -fx-border-radius: 4; -fx-border-width: 1; }
+.legend-free { -fx-background-color: -surface; -fx-border-color: -border-strong; }
+.legend-taken { -fx-background-color: -taken; -fx-border-color: #BAC2D1; }
+.legend-chosen { -fx-background-color: -primary; -fx-border-color: #16379C; }
+
+/* ---------- dialogs + toasts ---------- */
+.dialog-backdrop { -fx-background-color: transparent; -fx-padding: 28; }
+.dialog-card { -fx-background-color: -surface; -fx-background-radius: 12; -fx-border-color: -border; -fx-border-radius: 12; -fx-border-width: 1; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(11, 27, 58, 0.22), 30, 0, 0, 8); }
+.dialog-error { -fx-background-color: -danger-soft; -fx-background-radius: 8; -fx-padding: 10 12; }
+.dialog-error .label { -fx-text-fill: -danger; -fx-font-weight: 600; }
+.toast { -fx-background-color: -ink; -fx-background-radius: 8; -fx-padding: 12 16; -fx-effect: dropshadow(gaussian, rgba(11, 27, 58, 0.25), 16, 0, 0, 4); -fx-cursor: hand; }
+.toast .label { -fx-text-fill: white; -fx-font-weight: 600; }
+.toast .icon { -fx-icon-color: white; }
+.toast-success .icon { -fx-icon-color: #5EE0A0; }
+.toast-error .icon { -fx-icon-color: #FF9A8F; }
+.toast-warning .icon { -fx-icon-color: #FFC857; }
+
+/* ---------- login ---------- */
+.login-art { -fx-background-color: -ink; -fx-padding: 56; }
+.login-art .label { -fx-text-fill: white; }
+.login-art .caption { -fx-text-fill: #9AA7C4; }
+.login-art .board-row { -fx-border-color: transparent transparent #22345C transparent; }
+.login-art .board-time { -fx-text-fill: white; }
+.login-art .icon { -fx-icon-color: #9AA7C4; }
+.login-form { -fx-background-color: -surface; }
+.hint-box { -fx-background-color: -primary-soft; -fx-background-radius: 8; -fx-padding: 10 12; }
+.hint-box .label { -fx-text-fill: -primary; -fx-font-size: 12px; }
+
+/* ---------- charts ---------- */
+.chart { -fx-background-color: transparent; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: -border; -fx-stroke-dash-array: 2 4; }
+.chart-horizontal-zero-line, .chart-vertical-zero-line { -fx-stroke: -border; }
+.axis { -fx-tick-label-fill: -muted; -fx-tick-label-font-size: 12px; }
+.axis-tick-mark, .axis-minor-tick-mark { -fx-stroke: transparent; }
+.axis:bottom { -fx-border-color: -border transparent transparent transparent; }
+.chart-legend { -fx-background-color: transparent; -fx-padding: 4 0 0 0; }
+.default-color0.chart-bar { -fx-bar-fill: -primary; }
+.default-color1.chart-bar { -fx-bar-fill: #E4A21B; }
+.chart-legend-item .chart-legend-item-symbol { -fx-background-radius: 3; }
+.default-color0.chart-legend-item .chart-legend-item-symbol, .default-color0.chart-legend-item-symbol { -fx-background-color: -primary; }
+.default-color1.chart-legend-item .chart-legend-item-symbol, .default-color1.chart-legend-item-symbol { -fx-background-color: #E4A21B; }
+
+.tooltip { -fx-background-color: -ink; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 12px; -fx-padding: 6 10; }
