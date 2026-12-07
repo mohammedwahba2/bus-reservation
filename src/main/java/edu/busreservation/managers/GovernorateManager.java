@@ -49,6 +49,9 @@ public class GovernorateManager {
             throw new AppException(governorate.getName() + " is the home of " + students
                     + " student(s). Move them to another governorate first.");
         }
+        if (db.queryLong("SELECT COUNT(*) FROM reservations WHERE governorate_id = ?", governorate.getId()) > 0) {
+            throw new AppException(governorate.getName() + " still has reservation history.");
+        }
         db.update("DELETE FROM governorates WHERE id = ?", governorate.getId());
         store.governorateIndex().delete(governorate.getId());
     }

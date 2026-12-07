@@ -91,6 +91,7 @@ public class WaitingListView extends BaseView {
                 ? ctx.waitingList.entriesFor((Trip) filter)
                 : ctx.waitingList.allEntries();
         table.setItems(FXCollections.observableArrayList(entries));
+        table.refresh();
 
         summary.getChildren().clear();
         if (filter instanceof Trip) {

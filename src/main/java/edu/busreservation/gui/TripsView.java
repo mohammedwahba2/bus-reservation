@@ -126,6 +126,7 @@ public class TripsView extends BaseView {
             return byType != 0 ? byType : a.getTime().compareTo(b.getTime());
         });
         table.setItems(FXCollections.observableArrayList(shown));
+        table.refresh();
         count.setText(shown.size() + " trip(s)");
         updateButtons();
     }

@@ -125,6 +125,7 @@ public class ReservationsView extends BaseView {
         }
         found.sort((a, b) -> Integer.compare(b.getId(), a.getId())); // newest first
         table.setItems(FXCollections.observableArrayList(found));
+        table.refresh();
         count.setText(found.size() + " reservation(s)");
         updateButtons();
     }
